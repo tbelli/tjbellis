@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trail Suggestion Guide</title>
+  <style>
+    :root { --forest: #315b43; --dark: #234432; --paper: #eef2e9; --card: #fffefa; --ink: #24362c; --muted: #68766c; --line: #d9e1d6; --pale: #e7f0e4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Arial, Helvetica, sans-serif; }
+    header { display: flex; justify-content: space-between; gap: 20px; padding: 18px max(5vw, 22px); background: var(--forest); }
+    header a { color: white; font-weight: 700; text-decoration: none; }
+    main { max-width: 820px; margin: 42px auto; padding: 0 20px; }
+    .guide { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: clamp(22px, 5vw, 42px); box-shadow: 0 12px 32px rgba(35,68,50,.08); }
+    .eyebrow { color: var(--forest); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin: 4px 0 10px; font-size: clamp(2rem, 5vw, 3rem); }
+    .intro, .hint { color: var(--muted); }
+    .intro { margin: 0 0 24px; }
+    fieldset { border: 0; border-top: 1px solid var(--line); margin: 24px 0; padding: 20px 0 0; }
+    legend { padding-right: 10px; font-size: 1.1rem; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .choice { display: block; padding: 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+    .choice:hover { background: var(--pale); }
+    .choice:has(input:checked) { border-color: var(--forest); background: var(--pale); }
+    .choice input { margin-right: 6px; accent-color: var(--forest); }
+    button { border: 0; border-radius: 7px; padding: 12px 18px; background: var(--forest); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: var(--dark); }
+    button.secondary { background: #e7ece5; color: var(--ink); }
+    #result { min-height: 76px; margin-top: 22px; padding: 18px; border-radius: 8px; background: #f1f4ef; }
+    #result h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    #result p { margin: 5px 0; }
+    .actions { margin-top: 12px; }
+    footer { max-width: 820px; margin: 0 auto 30px; padding: 0 20px; color: var(--muted); }
+    footer a { color: var(--forest); }
+    @media (max-width: 600px) { .choices { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><a href="fromscratch.html">← From Scratch: Safe Hiking 101</a><a href="index.html">Professional Resume: Tyler Belliston</a></header>
+  <main>
+    <section class="guide" aria-labelledby="guide-title">
+      <p class="eyebrow">Find a hike that fits your day</p>
+      <h1 id="guide-title">Trail Suggestion Guide</h1>
+      <p class="intro">Choose your driving range from Provo, preferred effort, and scenery to get a real local hike suggestion.</p>
+      <form id="trail-form">
+        <fieldset>
+          <legend>Where are you starting?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="location" value="provo" required> Provo, Utah</label>
+            <label class="choice"><input type="radio" name="location" value="wasilla"> Wasilla, Alaska</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>How long are you willing to drive?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="drive" value="near" required> Up to 15 minutes</label>
+            <label class="choice"><input type="radio" name="drive" value="medium"> 15–30 minutes</label>
+            <label class="choice"><input type="radio" name="drive" value="far"> 30–60 minutes</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What effort sounds right?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="effort" value="easy" required> Easygoing</label>
+            <label class="choice"><input type="radio" name="effort" value="steady"> Steady climb</label>
+            <label class="choice"><input type="radio" name="effort" value="challenge"> A challenge</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Which scenery do you prefer?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="scenery" value="forest" required> Forest</label>
+            <label class="choice"><input type="radio" name="scenery" value="water"> Water</label>
+            <label class="choice"><input type="radio" name="scenery" value="views"> Big views</label>
+          </div>
+        </fieldset>
+        <button type="submit">Suggest a trail</button>
+      </form>
+      <div id="result" role="status" aria-live="polite">Choose your starting city, drive time, effort, and scenery to see real local hikes.</div>
+      <div class="actions"><button class="secondary" type="button" id="reset">Start over</button></div>
+      <p class="hint">This guide suggests a type of route, not a specific trail. Check local maps, closures, weather, and trail conditions before heading out.</p>
+    </section>
+  </main>
+  <footer><a href="fromscratch.html">Back to Safe Hiking 101</a></footer>
+  <script>
+    const hikes = {
+      near: [
+        { name: 'Rock Canyon Trail', drive: 'about 10 minutes', effort: 'steady', scenery: 'forest', detail: 'A canyon route with stream crossings and mountain views. Choose your turnaround point; the trail continues uphill.', url: 'https://www.provo.gov/387/Trails' },
+        { name: 'Y Mountain Trail', drive: 'about 10 minutes', effort: 'challenge', scenery: 'views', detail: 'A steep, strenuous climb to the large Y above Provo with wide valley views.', url: 'https://www.provo.gov/387/Trails' },
+        { name: 'Slate Canyon Trail', drive: 'about 10 minutes', effort: 'challenge', scenery: 'forest', detail: 'A steep canyon climb from south Provo. The route gains substantial elevation; plan your turnaround.', url: 'https://www.provo.gov/387/Trails' },
+        { name: 'Bonneville Shoreline Trail: Y to Rock Canyon', drive: 'about 10 minutes', effort: 'steady', scenery: 'views', detail: 'A foothill route between the Y Mountain and Rock Canyon areas with valley views.', url: 'https://www.provo.gov/387/Trails' },
+        { name: 'Provo River Parkway', drive: 'about 5–15 minutes', effort: 'easy', scenery: 'water', detail: 'A paved multi-use path along the river. Choose a short out-and-back from one of its access points.', url: 'https://www.provo.gov/387/Trails' }
+      ],
+      medium: [
+        { name: 'Bridal Veil Falls Trail', drive: 'about 15–20 minutes', effort: 'easy', scenery: 'water', detail: 'A popular Provo Canyon walk to the waterfall. The route is paved in part; use care around wet or rocky sections.', url: 'https://stateparks.utah.gov/parks/bridal-veil-falls/' },
+        { name: 'Battle Creek Falls', drive: 'about 20–30 minutes', effort: 'steady', scenery: 'water', detail: 'A short but uphill waterfall hike near Pleasant Grove. Expect uneven trail and be cautious near the falls.', url: 'https://www.golf.utah.com/destinations/cities-towns/provo/hiking/battle-creek-falls/' },
+        { name: 'Big Springs Hollow', drive: 'about 25–30 minutes', effort: 'steady', scenery: 'forest', detail: 'A forested Provo Canyon trail network; choose an out-and-back distance that fits your day.', url: 'https://www.provo.gov/387/Trails' },
+        { name: 'South Fork Trail', drive: 'about 25–30 minutes', effort: 'easy', scenery: 'water', detail: 'A relatively gentle Provo Canyon route following the South Fork area. Check local conditions before setting out.', url: 'https://www.provo.gov/387/Trails' },
+        { name: 'Race Loop', drive: 'about 25–30 minutes', effort: 'steady', scenery: 'forest', detail: 'A loop route in the South Fork area of Provo Canyon with forest and canyon scenery.', url: 'https://www.provo.gov/387/Trails' },
+        { name: 'Dry Canyon Trail (Lindon)', drive: 'about 20–30 minutes', effort: 'challenge', scenery: 'views', detail: 'A steep canyon route above Lindon with sustained climbing and mountain views.', url: 'https://www.provo.gov/387/Trails' }
+      ],
+      far: [
+        { name: 'Stewart Falls', drive: 'about 30–45 minutes', effort: 'steady', scenery: 'water', detail: 'A scenic hike near Sundance to a waterfall. Trail access and conditions can vary by season.', url: 'https://www.sundanceresort.com/activities/hiking/' },
+        { name: 'Mount Timpanogos via Aspen Grove', drive: 'about 30–45 minutes', effort: 'challenge', scenery: 'views', detail: 'A very strenuous, full-day high-altitude hike. Start early, check access and conditions, and carry adequate water and layers.', url: 'https://timpanogosarea.udot.utah.gov/recreation/trails/' },
+        { name: 'Big Springs Trail to Cascade Saddle', drive: 'about 30–40 minutes', effort: 'challenge', scenery: 'views', detail: 'A demanding high-country route from the Big Springs area. Confirm conditions and route details before attempting.', url: 'https://timpanogosarea.udot.utah.gov/recreation/trails/' },
+        { name: 'Kyhv Peak (Squaw Peak)', drive: 'about 15–20 minutes', effort: 'challenge', scenery: 'views', detail: 'A strenuous climb to a prominent peak above Provo with broad Wasatch and valley views.', url: 'https://www.provo.gov/387/Trails' },
+        { name: 'Provo Peak via Slate Canyon', drive: 'about 15–20 minutes', effort: 'challenge', scenery: 'views', detail: 'A very long, strenuous mountain route with major elevation gain; for experienced hikers prepared for a full day.', url: 'https://www.provo.gov/387/Trails' },
+        { name: 'Fifth Water Hot Springs Trail', drive: 'about 45–60 minutes', effort: 'steady', scenery: 'water', detail: 'A popular Diamond Fork canyon hike to hot springs. Check access and conditions, and respect posted rules.', url: 'https://www.utahvalley.com/blog/post/guide-to-50-best-hikes-in-utah-valley/' }
+      ]
+    };
+    const wasillaHikes = {
+      near: [
+        { name: 'Settlers Bay Coastal Trails', drive: 'about 10–15 minutes', effort: 'easy', scenery: 'water', detail: 'Easy gravel and accessible trails through coastal plain and rolling uplands. Check the borough park page for current access and trail details.', url: 'https://matsu.gov/trails/settlers-bay-coastal-trails' },
+        { name: 'Matanuska Greenbelt Trails', drive: 'about 10–15 minutes', effort: 'easy', scenery: 'forest', detail: 'A network of community trails between Wasilla and Palmer. Pick a short segment and check the trail map for the access point.', url: 'https://matsugov.us/15-locations/trails' },
+        { name: 'Lake Lucille Park Trail System', drive: 'about 5–10 minutes', effort: 'easy', scenery: 'water', detail: 'A local park trail system by Lake Lucille for a short walk near town.', url: 'https://www.cityofwasilla.gov/' },
+        { name: 'Wasilla Creek Chuqilntnu Wetland Boardwalk', drive: 'about 10–15 minutes', effort: 'easy', scenery: 'water', detail: 'A boardwalk through wetland habitat; stay on the constructed path and check seasonal access.', url: 'https://matsutrails.org/trails/' },
+        { name: 'Meadow Lakes Community Park Trails', drive: 'about 10–15 minutes', effort: 'easy', scenery: 'forest', detail: 'Community trails in the Meadow Lakes area; verify the trail map and access before going.', url: 'https://matsutrails.org/trails/' }
+      ],
+      medium: [
+        { name: 'Bodenburg Butte West Butte Trail', drive: 'about 20–30 minutes', effort: 'challenge', scenery: 'views', detail: 'A steep climb with stairs and switchbacks to broad views of the Knik Glacier, Pioneer Peak, and the Valley. Borough trailhead parking may require a pass.', url: 'https://matsu.gov/trails/butte' },
+        { name: 'Government Peak trails', drive: 'about 20–30 minutes', effort: 'steady', scenery: 'views', detail: 'A network of mountain trails near Palmer with views toward the surrounding ranges. Select a route appropriate to your ability and check conditions.', url: 'https://dnr.alaska.gov/parks/aspunits/matsu/hatcherpassema.htm' },
+        { name: 'Blueberry Knoll Hiking Trail', drive: 'about 20–30 minutes', effort: 'steady', scenery: 'views', detail: 'A hiking trail at Government Peak Recreation Area with mountain scenery. Check the Mat-Su trail listing for current status.', url: 'https://matsutrails.org/trails/' },
+        { name: 'Pink Wild Rose Trail', drive: 'about 20–30 minutes', effort: 'easy', scenery: 'forest', detail: 'A multi-use trail in the Palmer area; check the listing for seasonal status and permitted uses.', url: 'https://matsutrails.org/trails/' },
+        { name: 'Lazy Mountain Trail', drive: 'about 25–30 minutes', effort: 'challenge', scenery: 'views', detail: 'A steep climb above Palmer with expansive valley and mountain views. Be prepared for a sustained ascent.', url: 'https://matsu.gov/trails' },
+        { name: 'Matanuska Peak Trail', drive: 'about 25–30 minutes', effort: 'challenge', scenery: 'views', detail: 'A strenuous mountain route above the Valley. Check current trail conditions and choose a route within your experience.', url: 'https://matsu.gov/trails' }
+      ],
+      far: [
+        { name: 'Gold Cord Lake Trail', drive: 'about 30–45 minutes', effort: 'steady', scenery: 'water', detail: 'A short mountain trail near Independence Mine in Hatcher Pass, leading to an alpine lake. Check road and seasonal access before going.', url: 'https://dnr.alaska.gov/parks/aspunits/matsu/hatcherpassema.htm' },
+        { name: 'Reed Lakes Trail', drive: 'about 45–60 minutes', effort: 'challenge', scenery: 'water', detail: 'A demanding Hatcher Pass hike through alpine terrain to glacial lakes. Plan for a long, rugged outing and verify trail and road conditions.', url: 'https://dnr.alaska.gov/parks/maps/goldmintreedlakes.pdf' },
+        { name: 'Gold Mint Trail', drive: 'about 35–50 minutes', effort: 'steady', scenery: 'water', detail: 'A Hatcher Pass route following the Little Susitna River toward alpine terrain. Check road and trail conditions.', url: 'https://dnr.alaska.gov/parks/maps/goldmintreedlakes.pdf' },
+        { name: 'Craigie Creek Trail', drive: 'about 40–55 minutes', effort: 'steady', scenery: 'forest', detail: 'A Hatcher Pass area trail; surface and access can vary. Confirm current conditions before setting out.', url: 'https://matsutrails.org/trails/' },
+        { name: 'Eska Falls Hiking Trail', drive: 'about 45–60 minutes', effort: 'steady', scenery: 'water', detail: 'A waterfall hike in the Sutton area. Check the Mat-Su trail listing for route and current access information.', url: 'https://matsutrails.org/trails/' },
+        { name: 'April Bowl Trail', drive: 'about 45–60 minutes', effort: 'challenge', scenery: 'views', detail: 'A steep Hatcher Pass hike to a high alpine bowl. Expect exposed mountain conditions and verify road access.', url: 'https://dnr.alaska.gov/parks/aspunits/matsu/hatcherpassema.htm' }
+      ]
+    };
+    const form = document.querySelector('#trail-form');
+    const result = document.querySelector('#result');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const answers = new FormData(form);
+      const locationHikes = answers.get('location') === 'wasilla' ? wasillaHikes : hikes;
+      const matches = locationHikes[answers.get('drive')].filter(hike => hike.effort === answers.get('effort') && hike.scenery === answers.get('scenery'));
+      const options = matches.length ? matches : locationHikes[answers.get('drive')];
+      const hike = options[Math.floor(Math.random() * options.length)];
+      const startCity = answers.get('location') === 'wasilla' ? 'Wasilla' : 'Provo';
+      result.innerHTML = '<h2>' + hike.name + '</h2><p><strong>Drive from ' + startCity + ':</strong> ' + hike.drive + '</p><p>' + hike.detail + '</p><p><a href="' + hike.url + '" target="_blank" rel="noopener">Trail information</a></p><p>Drive times are rough estimates and vary with traffic, weather, and road access. Check current trail and road conditions before leaving.</p>';
+    });
+    document.querySelector('#reset').addEventListener('click', function () {
+      form.reset();
+      result.textContent = 'Choose your starting city, drive time, effort, and scenery to see real local hikes.';
+    });
+  </script>
+</body>
+</html>

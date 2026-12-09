@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+  background-color: #e8efe6;
+  color: #24362c;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+.header {
+  padding: 28px;
+  background-color: #315b43;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.header a {
+  color: #ffffff;
+}
+
+.site-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.content {
+  margin-top: 22px;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+a {
+  color: #245a3c;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+
+.video, .tableau {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.video {
+  aspect-ratio: 16 / 9;
+}
+
+.tableau {
+  height: 600px;
+}
